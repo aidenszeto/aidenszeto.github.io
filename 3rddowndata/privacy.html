@@ -95,37 +95,40 @@
 
     <p>
       This Privacy Policy explains how <strong>3rd Down Data Studio</strong> ("the Application") accesses,
-      uses, stores, and protects information when you connect your TikTok or YouTube account to publish
-      original video content.
+      uses, stores, and protects information when you connect your TikTok, Instagram, or YouTube account
+      to publish original video content.
     </p>
 
     <h2>1. Information We Access</h2>
-    <p>When you explicitly authorize the Application via TikTok OAuth 2.0, the Application requests only the minimum scopes required to publish videos:</p>
+    <p>When you explicitly authorize the Application via TikTok OAuth 2.0, Meta Instagram Login, or Google OAuth, the Application requests only the minimum scopes required to publish videos:</p>
     <ul>
-      <li><strong>Basic Profile Information (<code>user.info.basic</code>):</strong> Your TikTok <code>open_id</code>, display name, and avatar URL, used solely to display which account is currently connected inside the local publishing interface.</li>
-      <li><strong>Creator Publishing Metadata &amp; Upload Permissions (<code>video.publish</code>, <code>video.upload</code>):</strong> Used solely to query your account's publishing capabilities (allowed privacy options, interaction defaults, max video duration) and upload video files you explicitly select.</li>
-      <li><strong>OAuth Tokens:</strong> Short-lived access tokens and refresh tokens issued by TikTok to authenticate API requests on your behalf.</li>
+      <li><strong>TikTok Basic Profile &amp; Publishing (<code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code>):</strong> Your TikTok <code>open_id</code>, display name, avatar URL, and publishing capabilities, used solely to display the connected account and upload videos you explicitly select.</li>
+      <li><strong>Instagram Professional Profile &amp; Reels Publishing (<code>instagram_business_basic</code>, <code>instagram_business_content_publish</code>):</strong> Your Instagram professional account ID, username, and publishing quota, used solely to upload and publish Reels you explicitly select.</li>
+      <li><strong>OAuth Tokens:</strong> Access and refresh tokens issued by TikTok, Meta/Instagram, and Google to authenticate API requests on your behalf.</li>
     </ul>
 
     <h2>2. How Information Is Stored and Used</h2>
     <ul>
-      <li><strong>Local-Only Processing:</strong> The Application runs locally on the creator's own computer. OAuth tokens and local video files are stored exclusively on the user's local machine and are transmitted directly to official TikTok API endpoints over HTTPS.</li>
+      <li><strong>Local-Only Processing:</strong> The Application runs locally on the creator's own computer. OAuth tokens and local video files are stored exclusively on the user's local machine and are transmitted directly to official TikTok, Meta/Instagram, and YouTube API endpoints over HTTPS.</li>
       <li><strong>No External Database or Tracking:</strong> The Application does not operate a remote tracking server, does not use advertising cookies or analytics SDKs, and does not collect data from third-party viewers.</li>
       <li><strong>No Sale or Sharing of Data:</strong> We never sell, rent, or share your personal information, profile data, or OAuth tokens with any third party.</li>
     </ul>
 
-    <h2>3. Data Retention and Revoking Access</h2>
+    <h2 id="data-deletion">3. Data Retention, Revoking Access &amp; Data Deletion Instructions</h2>
     <p>
-      OAuth tokens remain stored locally on your machine only until you delete them or revoke access.
-      You may revoke the Application's access at any time directly inside the TikTok mobile app under
-      <strong>Settings and privacy &rarr; Security and permissions &rarr; Apps and services permissions</strong>,
-      and by deleting the local credential file on your device.
+      The Application does not store any user data on remote servers. OAuth tokens remain stored locally
+      on your own computer only until you delete them or revoke access.
     </p>
+    <ul>
+      <li><strong>TikTok:</strong> Revoke access in the TikTok app under <strong>Settings and privacy &rarr; Security and permissions &rarr; Apps and services permissions</strong>, then delete your local <code>credentials/tiktok_oauth_token.json</code> file.</li>
+      <li><strong>Instagram / Meta:</strong> Revoke access in Instagram under <strong>Settings and activity &rarr; Website permissions &rarr; Apps and websites</strong> (or Facebook Business Integrations), then delete your local <code>credentials/instagram_oauth_token.json</code> file.</li>
+    </ul>
 
     <h2>4. Security</h2>
     <p>
-      All communication with TikTok APIs occurs over encrypted HTTPS connections. OAuth credentials and
-      tokens are excluded from version control and stored in a restricted local credentials directory.
+      All communication with TikTok, Meta/Instagram, and YouTube APIs occurs over encrypted HTTPS
+      connections. OAuth credentials and tokens are excluded from version control and stored in a
+      restricted local credentials directory.
     </p>
 
     <h2>5. Changes to This Policy</h2>
