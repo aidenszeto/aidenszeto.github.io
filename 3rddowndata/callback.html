@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Authorization Callback — 3rd Down Data Studio</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f2f0e8;
+      color: #14181f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #dcd8cc;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 560px;
+      width: 100%;
+    }
+    code {
+      display: block;
+      background: #f6f5f0;
+      border: 1px solid #e2dfd5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+    button {
+      background: #1d5b3a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .muted { color: #525c6a; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="margin-top:0;font-size:1.35rem;">TikTok Authorization Received</h1>
+    <p id="status" class="muted">Forwarding authorization code to your local 3rd Down Data Studio session...</p>
+    <div id="manual" style="display:none;">
+      <p class="muted">If your local server didn't catch the redirect automatically, copy this full callback URL and paste it into your terminal:</p>
+      <code id="fullUrl"></code>
+      <button type="button" onclick="navigator.clipboard.writeText(window.location.href)">Copy Callback URL</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+      const statusEl = document.getElementById("status");
+      const manualEl = document.getElementById("manual");
+      document.getElementById("fullUrl").textContent = window.location.href;
+
+      if (error) {
+        statusEl.textContent = "Authorization error: " + error + " (" + (params.get("error_description") || "") + ")";
+        manualEl.style.display = "block";
+        return;
+      }
+      if (!code) {
+        statusEl.textContent = "No authorization code found in URL.";
+        return;
+      }
+      // Automatically forward to local 3rd Down Data Studio listener on port 8765
+      const localUrl = "http://127.0.0.1:8765/callback" + window.location.search;
+      manualEl.style.display = "block";
+      window.location.replace(localUrl);
+    })();
+  </script>
+</body>
+</html>

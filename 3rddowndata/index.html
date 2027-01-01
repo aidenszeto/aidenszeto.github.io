@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3rd Down Data Studio — Creator Video Publishing Tool</title>
+  <style>
+    :root {
+      --bg: #f2f0e8;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --muted: #525c6a;
+      --accent: #1d5b3a;
+      --accent-soft: #e4efe8;
+      --border: #dcd8cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(20, 24, 31, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 24, 31, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-left: 18px;
+    }
+    nav a:hover { color: var(--ink); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: 0 4px 16px rgba(20, 24, 31, 0.05);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.18;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .workflow {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+    .workflow h2 { margin-top: 0; font-size: 1.25rem; }
+    .workflow ol {
+      padding-left: 20px;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+    .workflow li { margin-bottom: 8px; }
+    .workflow strong { color: var(--ink); }
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./index.html"><span>3RD DOWN DATA</span> STUDIO</a>
+      <nav>
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">Creator Publishing Utility</span>
+      <h1>Publish Original NFL Data Explainers Across Short-Form Platforms</h1>
+      <p class="lead">
+        3rd Down Data Studio is a desktop creator workflow built to preview, configure, and publish
+        original 9:16 sports analytics videos from local production renders directly to YouTube Shorts
+        and TikTok using official platform APIs.
+      </p>
+    </section>
+
+    <section class="grid" aria-label="Core Features">
+      <article class="card">
+        <h2>Official TikTok OAuth 2.0</h2>
+        <p>
+          Authenticates creators via TikTok Login Kit with explicit consent. Access and refresh tokens
+          are stored locally on the creator's workstation and are never shared with third parties.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Creator Controls &amp; Preview</h2>
+        <p>
+          Before posting, creators review video metadata, manually select visibility (Public, Friends,
+          or Only Me), configure Comment, Duet, and Stitch settings, and disclose commercial or branded
+          content when applicable.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Direct File Upload &amp; Status Tracking</h2>
+        <p>
+          Uses TikTok's Content Posting API v2 (<code>FILE_UPLOAD</code>) to transfer rendered MP4
+          episodes directly from the creator's desktop and monitor publish completion status.
+        </p>
+      </article>
+    </section>
+
+    <section class="workflow">
+      <h2>How Publishing Works</h2>
+      <ol>
+        <li><strong>Connect Account:</strong> Sign in with TikTok via OAuth 2.0 (<code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code>).</li>
+        <li><strong>Verify Creator Info:</strong> The tool queries TikTok's creator info endpoint to display the connected handle, avatar, allowed privacy options, and maximum video duration.</li>
+        <li><strong>Configure Post Settings:</strong> Select a local rendered MP4, enter a caption, manually pick a privacy level, and review interaction and content-disclosure settings.</li>
+        <li><strong>Publish with Explicit Consent:</strong> Confirm TikTok's Music Usage Confirmation and upload the video directly or send it as a TikTok Inbox draft.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 3rd Down Data Studio &middot; Built by Aiden Szeto</span>
+    <div>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+    </div>
+  </footer>
+</body>
+</html>

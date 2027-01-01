@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — 3rd Down Data Studio</title>
+  <style>
+    :root {
+      --bg: #f2f0e8;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --muted: #525c6a;
+      --accent: #1d5b3a;
+      --border: #dcd8cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-left: 18px;
+    }
+    nav a:hover { color: var(--ink); }
+    main {
+      max-width: 820px;
+      margin: 36px auto 64px;
+      padding: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    h1 { margin-top: 0; }
+    h2 { margin-top: 28px; font-size: 1.18rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; margin-left: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./index.html"><span>3RD DOWN DATA</span> STUDIO</a>
+      <nav>
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 31, 2026 &middot; Operator: 3rd Down Data Studio (Aiden Szeto)</p>
+
+    <p>
+      This Privacy Policy explains how <strong>3rd Down Data Studio</strong> ("the Application") accesses,
+      uses, stores, and protects information when you connect your TikTok or YouTube account to publish
+      original video content.
+    </p>
+
+    <h2>1. Information We Access</h2>
+    <p>When you explicitly authorize the Application via TikTok OAuth 2.0, the Application requests only the minimum scopes required to publish videos:</p>
+    <ul>
+      <li><strong>Basic Profile Information (<code>user.info.basic</code>):</strong> Your TikTok <code>open_id</code>, display name, and avatar URL, used solely to display which account is currently connected inside the local publishing interface.</li>
+      <li><strong>Creator Publishing Metadata &amp; Upload Permissions (<code>video.publish</code>, <code>video.upload</code>):</strong> Used solely to query your account's publishing capabilities (allowed privacy options, interaction defaults, max video duration) and upload video files you explicitly select.</li>
+      <li><strong>OAuth Tokens:</strong> Short-lived access tokens and refresh tokens issued by TikTok to authenticate API requests on your behalf.</li>
+    </ul>
+
+    <h2>2. How Information Is Stored and Used</h2>
+    <ul>
+      <li><strong>Local-Only Processing:</strong> The Application runs locally on the creator's own computer. OAuth tokens and local video files are stored exclusively on the user's local machine and are transmitted directly to official TikTok API endpoints over HTTPS.</li>
+      <li><strong>No External Database or Tracking:</strong> The Application does not operate a remote tracking server, does not use advertising cookies or analytics SDKs, and does not collect data from third-party viewers.</li>
+      <li><strong>No Sale or Sharing of Data:</strong> We never sell, rent, or share your personal information, profile data, or OAuth tokens with any third party.</li>
+    </ul>
+
+    <h2>3. Data Retention and Revoking Access</h2>
+    <p>
+      OAuth tokens remain stored locally on your machine only until you delete them or revoke access.
+      You may revoke the Application's access at any time directly inside the TikTok mobile app under
+      <strong>Settings and privacy &rarr; Security and permissions &rarr; Apps and services permissions</strong>,
+      and by deleting the local credential file on your device.
+    </p>
+
+    <h2>4. Security</h2>
+    <p>
+      All communication with TikTok APIs occurs over encrypted HTTPS connections. OAuth credentials and
+      tokens are excluded from version control and stored in a restricted local credentials directory.
+    </p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy periodically to reflect changes in platform API requirements.
+      Updates will be posted on this page with a revised effective date.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      For privacy questions or data deletion inquiries, contact the operator via GitHub at
+      <a href="https://github.com/aidenszeto">github.com/aidenszeto</a>.
+    </p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 3rd Down Data Studio</span>
+    <div>
+      <a href="./index.html">Overview</a>
+      <a href="./terms.html">Terms of Service</a>
+    </div>
+  </footer>
+</body>
+</html>
